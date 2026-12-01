@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound, permanentRedirect, redirect } from "next/navigation";
@@ -15,29 +14,10 @@ import ServiceGallery from "@/components/ServiceGallery";
 import FaqList from "@/components/FaqList";
 import JsonLd from "@/components/JsonLd";
 import QuoteForm from "@/components/QuoteForm";
+import RichText from "@/components/RichText";
 import { prisma } from "@/lib/prisma";
 import { absoluteMediaUrl, mediaUrl } from "@/lib/media-url";
 import { resolveServiceGallery } from "@/data/service-galleries";
-
-function LinkedText({ text }: { text: string }) {
-  const re = /\[([^\]]+)\]\((https:\/\/tirupati-technologies\.com[^)\s]*|\/[a-z0-9\-/]+)\)/g;
-  const nodes: ReactNode[] = [];
-  let last = 0;
-  let match: RegExpExecArray | null;
-  let i = 0;
-  while ((match = re.exec(text)) !== null) {
-    if (match.index > last) nodes.push(text.slice(last, match.index));
-    nodes.push(
-      <a key={i++} className="inline-link" href={match[2]}>
-        {match[1]}
-      </a>
-    );
-    last = match.index + match[0].length;
-  }
-  if (nodes.length === 0) return <>{text}</>;
-  if (last < text.length) nodes.push(text.slice(last));
-  return <>{nodes}</>;
-}
 
 export const revalidate = 60;
 export const dynamicParams = true;
@@ -167,10 +147,8 @@ export default async function LandingPage({ params }: { params: { slug: string }
         <div className="ac-hero-inner">
           <span className="ac-hero-badge">{page.badge}</span>
           <h1>{page.h1}</h1>
-          <p>
-            <LinkedText text={intro} />
-          </p>
-          {blurb && <p>{blurb}</p>}
+          <RichText text={intro} as="p" />
+          {blurb ? <RichText text={blurb} as="p" /> : null}
           {preferred && page.canonicalSlug && (
             <p>
               <Link href={`/${page.canonicalSlug}`} className="ac-btn-secondary">
@@ -234,16 +212,10 @@ export default async function LandingPage({ params }: { params: { slug: string }
       ) : null}
 
       {page.sections.map((s) => (
-        <section className="ac-section" key={s.heading}>
+        <section className="ac-section ac-section-copy" key={s.heading}>
           <div className="prose">
             <h2>{s.heading}</h2>
-            {page.source === "cms" ? (
-              <div dangerouslySetInnerHTML={{ __html: s.body.includes("<") ? s.body : `<p>${s.body}</p>` }} />
-            ) : (
-              <p>
-                <LinkedText text={s.body} />
-              </p>
-            )}
+            <RichText text={s.body || ""} />
           </div>
         </section>
       ))}
