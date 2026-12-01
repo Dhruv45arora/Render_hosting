@@ -14,6 +14,8 @@
   --radius-sm: 12px;
   --shadow: 0 12px 40px rgba(21, 23, 28, 0.08);
   --shadow-lg: 0 24px 60px rgba(21, 23, 28, 0.14);
+  --font-outfit: "Outfit";
+  --font-manrope: "Manrope";
   --font-display: var(--font-outfit), "Outfit", sans-serif;
   --font-body: var(--font-manrope), "Manrope", system-ui, sans-serif;
   --font-mono: var(--font-manrope), "Manrope", system-ui, sans-serif;

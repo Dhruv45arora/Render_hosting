@@ -1,21 +1,6 @@
 import type { Metadata } from "next";
-import { Manrope, Outfit } from "next/font/google";
 import { SITE_NAME, SITE_URL } from "@/lib/constants";
 import "./globals.css";
-
-const outfit = Outfit({
-  weight: ["500", "600", "700", "800"],
-  subsets: ["latin"],
-  variable: "--font-outfit",
-  display: "swap",
-});
-
-const manrope = Manrope({
-  weight: ["400", "500", "600", "700", "800"],
-  subsets: ["latin"],
-  variable: "--font-manrope",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -31,8 +16,17 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={`${outfit.variable} ${manrope.variable}`}>
-      <body className={manrope.className}>{children}</body>
+    <html lang="en-IN">
+      <head>
+        {/* Runtime CSS links — avoid next/font/google (build crash on extensionless font URLs). */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body>{children}</body>
     </html>
   );
 }
