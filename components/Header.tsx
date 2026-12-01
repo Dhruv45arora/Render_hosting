@@ -91,7 +91,7 @@ export default function Header({ phone }: { phone: string }) {
               aria-label="Give your car on rent"
             >
               <IconCar />
-              <span className="ac-nav-partner-text">Give your car on rent</span>
+              <span className="ac-nav-partner-text">Give car on rent</span>
             </Link>
           )}
           <a className="ac-nav-call" href={phoneHref(phone)}>
