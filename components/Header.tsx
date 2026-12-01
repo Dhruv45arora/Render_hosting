@@ -15,11 +15,11 @@ const LINKS = [
   { href: "/suv-rental-dehradun", label: "SUVs" },
   { href: "/tempo-traveller-rental-dehradun", label: "Tempo" },
   { href: "/three-wheeler-auto-rental-dehradun", label: "Auto" },
-  { href: "/chota-hathi-mini-truck-rental-dehradun", label: "Mini Truck" },
+  { href: "/chota-hathi-mini-truck-rental-dehradun", label: "Truck" },
   { href: "/car-rental-dehradun-to-mussoorie", label: "Mussoorie" },
-  { href: "/search", label: "Search" },
-  { href: "/blog", label: "Guides" },
-  { href: "/contact-book-now", label: "Contact" },
+  { href: "/search", label: "Search", mobileOnly: true },
+  { href: "/blog", label: "Guides", mobileOnly: true },
+  { href: "/contact-book-now", label: "Contact", mobileOnly: true },
 ];
 
 function IconPhone({ size = 14 }: { size?: number }) {
@@ -90,17 +90,19 @@ export default function Header({ phone }: { phone: string }) {
       <nav className="ac-nav" aria-label="Primary">
         <Link href="/" className="ac-logo" onClick={() => setOpen(false)} aria-label="Arora Cars home">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo192.png" alt="" className="ac-logo-mark" width={36} height={36} />
+          <img src="/logo192.png" alt="" className="ac-logo-mark" width={28} height={28} />
           <span className="ac-logo-text">
             ARORA<span>CARS</span>
           </span>
         </Link>
         <ul className="ac-nav-links">
-          {links.map((l) => (
-            <li key={l.href}>
-              <Link href={l.href}>{l.label}</Link>
-            </li>
-          ))}
+          {links
+            .filter((l) => !("mobileOnly" in l && l.mobileOnly))
+            .map((l) => (
+              <li key={l.href}>
+                <Link href={l.href}>{l.label}</Link>
+              </li>
+            ))}
         </ul>
         <div className="ac-nav-actions">
           {!partnerHub && (
