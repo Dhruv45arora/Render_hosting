@@ -17,7 +17,13 @@ export async function getVehicleBySlug(slug: string) {
   try {
     const row = await prisma.vehicle.findUnique({
       where: { slug },
-      include: { seasonalRates: true },
+      include: {
+        seasonalRates: true,
+        media: {
+          where: { mediaType: "image" },
+          orderBy: [{ isPrimary: "desc" }, { sortOrder: "asc" }, { id: "asc" }],
+        },
+      },
     });
     if (!row || row.status !== "ACTIVE") return null;
     return row;

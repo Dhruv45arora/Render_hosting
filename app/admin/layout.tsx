@@ -34,6 +34,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             <Link href="/admin">Command board</Link>
             <Link href="/admin#post-enquiry">Post enquiry</Link>
             <Link href="/admin/bookings">Bookings inbox</Link>
+            <Link href="/admin/partner-leads">Attach Your Car</Link>
             <Link href="/admin/vehicles">Fleet cards</Link>
             <Link href="/admin/settings">Contact numbers</Link>
             <Link href="/admin/traffic">Cookie traffic</Link>
@@ -50,6 +51,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             <Link href="/admin/seo-pages">SEO pages</Link>
             <Link href="/admin/blogs">Blog</Link>
             <Link href="/admin/bookings">Bookings</Link>
+            <Link href="/admin/partner-leads">Attach Your Car</Link>
             <Link href="/admin/settings">Contact settings</Link>
             <Link href="/admin/traffic">Traffic & WA / Call</Link>
             <Link href="/admin/pages">Page copy</Link>

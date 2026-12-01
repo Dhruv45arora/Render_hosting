@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { SEED_VEHICLES } from "@/data/vehicles";
 import { getAllVehicles } from "@/lib/queries";
+import { mediaUrl } from "@/lib/media-url";
 
 export const dynamic = "force-dynamic";
 
@@ -25,7 +26,7 @@ export async function GET(req: Request) {
           model: v.model,
           category: v.category,
           pricePerDay: v.pricePerDay,
-          image: v.image,
+          image: mediaUrl(v.image),
         }))
       : SEED_VEHICLES.map((v) => ({
           slug: v.slug,
@@ -33,7 +34,7 @@ export async function GET(req: Request) {
           model: v.model,
           category: v.category,
           pricePerDay: v.pricePerDay,
-          image: v.image,
+          image: mediaUrl(v.image),
         }));
 
   const results = rows

@@ -64,6 +64,7 @@ export function isDeveloperAllowedPath(pathname: string): boolean {
 
   if (pathname === "/admin/vehicles" || pathname.startsWith("/admin/vehicles/")) return true;
   if (pathname === "/admin/bookings" || pathname.startsWith("/admin/bookings/")) return true;
+  if (pathname === "/admin/partner-leads" || pathname.startsWith("/admin/partner-leads/")) return true;
   if (pathname === "/admin/settings" || pathname.startsWith("/admin/settings/")) return true;
   // Cookie page-view traffic — CEO can see. WA/Call columns are hidden in the UI for CEO.
   if (pathname === "/admin/traffic" || pathname.startsWith("/admin/traffic/")) return true;
@@ -72,6 +73,7 @@ export function isDeveloperAllowedPath(pathname: string): boolean {
   if (pathname === "/api/admin/vehicles" || pathname.startsWith("/api/admin/vehicles/")) return true;
   if (pathname === "/api/admin/pricing" || pathname.startsWith("/api/admin/pricing/")) return true;
   if (pathname === "/api/admin/bookings" || pathname.startsWith("/api/admin/bookings/")) return true;
+  if (pathname === "/api/admin/partner-leads" || pathname.startsWith("/api/admin/partner-leads/")) return true;
   if (pathname === "/api/admin/settings" || pathname.startsWith("/api/admin/settings/")) return true;
   if (pathname === "/api/admin/upload" || pathname.startsWith("/api/admin/upload/")) return true;
 

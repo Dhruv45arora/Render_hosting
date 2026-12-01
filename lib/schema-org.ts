@@ -1,5 +1,6 @@
 import { ADDRESS_LINE, DEFAULT_EMAIL, SITE_NAME, SITE_URL } from "./constants";
 import type { ResolvedLanding } from "@/lib/cms/types";
+import { absoluteMediaUrl } from "./media-url";
 
 export function localBusinessSchema(phone: string, email?: string) {
   const digits = phone.replace(/\D/g, "").slice(-10);
@@ -7,7 +8,7 @@ export function localBusinessSchema(phone: string, email?: string) {
     "@context": "https://schema.org",
     "@type": "CarRental",
     name: SITE_NAME,
-    image: `${SITE_URL}/images/fleet/hatchback-silver.jpg`,
+    image: absoluteMediaUrl("/images/fleet/hatchback-silver.jpg"),
     "@id": `${SITE_URL}/#organization`,
     url: SITE_URL,
     telephone: `+91-${digits}`,
@@ -64,7 +65,7 @@ export function articleSchema(opts: {
       name: SITE_NAME,
       logo: { "@type": "ImageObject", url: `${SITE_URL}/logo512.png` },
     },
-    image: opts.image.startsWith("http") ? opts.image : `${SITE_URL}${opts.image}`,
+    image: absoluteMediaUrl(opts.image),
     mainEntityOfPage: `${SITE_URL}/blog/${opts.slug}`,
   };
 }
@@ -118,7 +119,7 @@ export function productOfferSchema(opts: {
     "@type": "Product",
     name: opts.name,
     description: opts.description,
-    image: opts.image.startsWith("http") ? opts.image : `${SITE_URL}${opts.image}`,
+    image: absoluteMediaUrl(opts.image),
     brand: { "@type": "Brand", name: SITE_NAME },
     url: `${SITE_URL}/rent/${opts.slug}`,
     offers: {

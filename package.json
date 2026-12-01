@@ -21,7 +21,8 @@
     "qa:wave2": "tsx scripts/wave2-qa.ts",
     "qa:wave3": "tsx scripts/wave3-qa.ts",
     "manifest:wave2": "tsx scripts/wave2-manifest.ts",
-    "manifest:wave3": "tsx scripts/wave3-manifest.ts"
+    "manifest:wave3": "tsx scripts/wave3-manifest.ts",
+    "cdn:upload": "node scripts/upload-images-to-r2.mjs"
   },
   "dependencies": {
     "@prisma/client": "^5.22.0",
@@ -31,12 +32,14 @@
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
+    "@aws-sdk/client-s3": "^3.1182.0",
     "@types/node": "^20.16.11",
     "@types/react": "^18.3.11",
     "@types/react-dom": "^18.3.1",
     "prisma": "^5.22.0",
     "tsx": "^4.19.1",
-    "typescript": "^5.6.3"
+    "typescript": "^5.6.3",
+    "wrangler": "^4.169.1"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

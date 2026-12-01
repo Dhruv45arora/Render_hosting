@@ -10,7 +10,9 @@ import { CATEGORY_HUB_PATH, CATEGORY_LABELS, formatInr, phoneHref, SITE_URL, wha
 import BookingForm from "@/components/BookingForm";
 import JsonLd from "@/components/JsonLd";
 import VehicleCard from "@/components/VehicleCard";
+import ServiceGallery from "@/components/ServiceGallery";
 import { IMAGE_DISCLAIMER, vehicleImageAlt } from "@/data/vehicle-images";
+import { absoluteMediaUrl, mediaUrl } from "@/lib/media-url";
 
 export const revalidate = 60;
 
@@ -29,7 +31,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
     title,
     description,
     alternates: { canonical: `${SITE_URL}/rent/${v.slug}` },
-    openGraph: { title, description, images: [v.image] },
+    openGraph: { title, description, images: [absoluteMediaUrl(v.image)] },
   };
 }
 
@@ -47,6 +49,22 @@ export default async function VehiclePage({ params }: { params: { slug: string }
     { name: CATEGORY_LABELS[vehicle.category] || "Fleet", path: hubPath },
     { name: vehicle.name, path: `/rent/${vehicle.slug}` },
   ];
+
+  const primaryAlt = vehicleImageAlt({ name: vehicle.name, category: vehicle.category });
+  const vehicleGallery = (() => {
+    const seen = new Set<string>();
+    const out: { src: string; alt: string }[] = [];
+    const push = (src: string, alt: string) => {
+      if (!src || seen.has(src)) return;
+      seen.add(src);
+      out.push({ src, alt: alt || primaryAlt });
+    };
+    push(vehicle.image, primaryAlt);
+    for (const m of vehicle.media || []) {
+      push(m.url, m.alt || m.title || primaryAlt);
+    }
+    return out;
+  })();
 
   return (
     <main>
@@ -73,33 +91,52 @@ export default async function VehiclePage({ params }: { params: { slug: string }
         <span>{vehicle.name}</span>
       </nav>
 
+      {vehicleGallery.length > 1 ? (
+        <ServiceGallery
+          images={vehicleGallery}
+          title={`${vehicle.name} photos`}
+          subtitle={IMAGE_DISCLAIMER}
+          previewCount={Math.min(7, vehicleGallery.length)}
+        />
+      ) : null}
+
       <section className="ac-section">
         <div className="container pp">
           <div>
-            <div className="pp-gallery">
-              {vehicle.image.startsWith("/") && !vehicle.image.startsWith("//") && !vehicle.image.startsWith("/uploads/") ? (
-                <Image
-                  src={vehicle.image}
-                  alt={vehicleImageAlt({ name: vehicle.name, category: vehicle.category })}
-                  width={960}
-                  height={600}
-                  sizes="(max-width: 900px) 100vw, 640px"
-                  quality={72}
-                  priority
-                />
-              ) : (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={vehicle.image}
-                  alt={vehicleImageAlt({ name: vehicle.name, category: vehicle.category })}
-                  width={960}
-                  height={600}
-                  fetchPriority="high"
-                  decoding="async"
-                />
-              )}
-            </div>
-            <p className="ai-note">{IMAGE_DISCLAIMER}</p>
+            {vehicleGallery.length <= 1 ? (
+              <>
+                <div className="pp-gallery">
+                  {(() => {
+                    const imgSrc = mediaUrl(vehicle.image);
+                    const useNext =
+                      (imgSrc.startsWith("/") && !imgSrc.startsWith("//") && !imgSrc.startsWith("/uploads/")) ||
+                      imgSrc.startsWith("https://");
+                    return useNext ? (
+                      <Image
+                        src={imgSrc}
+                        alt={primaryAlt}
+                        width={960}
+                        height={600}
+                        sizes="(max-width: 900px) 100vw, 640px"
+                        quality={72}
+                        priority
+                      />
+                    ) : (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={imgSrc}
+                        alt={primaryAlt}
+                        width={960}
+                        height={600}
+                        fetchPriority="high"
+                        decoding="async"
+                      />
+                    );
+                  })()}
+                </div>
+                <p className="ai-note">{IMAGE_DISCLAIMER}</p>
+              </>
+            ) : null}
             <h1 style={{ fontFamily: "var(--font-display)", fontSize: 36, margin: "22px 0 10px" }}>
               {vehicle.name} on rent in Dehradun
             </h1>

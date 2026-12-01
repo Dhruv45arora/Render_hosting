@@ -66,18 +66,17 @@ export default function CookieTrafficTable({
     <section className="ac-card" style={{ marginTop: 24 }}>
       <h2 style={{ marginTop: 0 }}>{showLeads ? "Traffic & lead taps" : "Cookie traffic"}</h2>
       <p style={{ fontSize: 13, opacity: 0.8, maxWidth: 720 }}>
-        Counts live in <code>SiteSetting</code> key <code>analytics_v1</code> (JSON, last ~90 days).{" "}
-        <strong>Page views / uniques</strong> require cookie Accept.
+        <strong>Page views / uniques</strong> need cookie Accept (daily rows below).
         {showLeads ? (
           <>
             {" "}
-            <strong>Call &amp; WhatsApp taps</strong> log date/time, page, IP, and a short visitor /
-            session code (admin only).{" "}
-            <em>Same visitor code ≈ same IP</em>; <em>same session ≈ same browser tab</em>. Shared
-            Wi‑Fi can look like one person; phone cannot be read from a WA/Call tap.
+            <strong>Call &amp; WhatsApp taps</strong> need no cookie — each tap is stored forever in
+            the <code>LeadClick</code> table (admin only).{" "}
+            <em>Same visitor ≈ same IP</em>; <em>same session ≈ same browser tab</em>. Phone cannot
+            be read from a WA/Call tap.
           </>
         ) : (
-          <> Call / WhatsApp tap totals are visible to full admin only.</>
+          <> Call / WhatsApp tap history is full admin only.</>
         )}
       </p>
       <div className="ceo-kpis" style={{ margin: "16px 0" }}>
@@ -108,10 +107,12 @@ export default function CookieTrafficTable({
       </div>
       {showLeads ? (
         <div className="ceo-table-wrap" style={{ marginBottom: 20 }}>
-          <h3 style={{ marginTop: 0, fontSize: 15 }}>Recent Call / WhatsApp taps</h3>
+          <h3 style={{ marginTop: 0, fontSize: 15 }}>
+            All Call / WhatsApp taps ({recentLeads.length})
+          </h3>
           {recentLeads.length === 0 ? (
             <p className="ceo-empty" style={{ margin: "8px 0 0" }}>
-              No timed taps yet. New clicks after deploy will show date &amp; time here (IST).
+              No taps stored yet. After deploy, every Call / WA click is kept permanently here (IST).
             </p>
           ) : (
             <table className="admin-table">

@@ -1,0 +1,167 @@
+{
+  "status": "complete",
+  "source": {
+    "engine": "Neon",
+    "version": "18.7",
+    "totalRows": 362,
+    "fk": 16,
+    "pk": 17
+  },
+  "destination": {
+    "engine": "VPS Docker postgres",
+    "version": "17.12",
+    "database": "aroracars_db",
+    "appRole": "aroracars_app",
+    "totalRows": 362,
+    "fk": 16,
+    "pk": 17
+  },
+  "seq_fix_code": 3,
+  "seq_fix_tail": "\npsql:/tmp/seqfix.sql:16: ERROR:  relation \"blogcategory_id_seq\" does not exist\nLINE 1: SELECT setval('BlogCategory_id_seq', 1, true)\n                      ^\nQUERY:  SELECT setval('BlogCategory_id_seq', 1, true)\nCONTEXT:  PL/pgSQL function inline_code_block line 13 at EXECUTE\n",
+  "counts_code": 0,
+  "comparison": [
+    {
+      "table": "BlogCategory",
+      "neon": 1,
+      "vps": 1,
+      "match": true
+    },
+    {
+      "table": "BlogPost",
+      "neon": 20,
+      "vps": 20,
+      "match": true
+    },
+    {
+      "table": "BlogPostTag",
+      "neon": 0,
+      "vps": 0,
+      "match": true
+    },
+    {
+      "table": "BlogTag",
+      "neon": 0,
+      "vps": 0,
+      "match": true
+    },
+    {
+      "table": "Booking",
+      "neon": 2,
+      "vps": 2,
+      "match": true
+    },
+    {
+      "table": "Location",
+      "neon": 12,
+      "vps": 12,
+      "match": true
+    },
+    {
+      "table": "LocationService",
+      "neon": 0,
+      "vps": 0,
+      "match": true
+    },
+    {
+      "table": "MediaAsset",
+      "neon": 0,
+      "vps": 0,
+      "match": true
+    },
+    {
+      "table": "PageOverride",
+      "neon": 0,
+      "vps": 0,
+      "match": true
+    },
+    {
+      "table": "Redirect",
+      "neon": 0,
+      "vps": 0,
+      "match": true
+    },
+    {
+      "table": "Route",
+      "neon": 0,
+      "vps": 0,
+      "match": true
+    },
+    {
+      "table": "SeasonalPrice",
+      "neon": 0,
+      "vps": 0,
+      "match": true
+    },
+    {
+      "table": "SeoPage",
+      "neon": 171,
+      "vps": 171,
+      "match": true
+    },
+    {
+      "table": "Service",
+      "neon": 9,
+      "vps": 9,
+      "match": true
+    },
+    {
+      "table": "SiteSetting",
+      "neon": 6,
+      "vps": 6,
+      "match": true
+    },
+    {
+      "table": "Vehicle",
+      "neon": 141,
+      "vps": 141,
+      "match": true
+    },
+    {
+      "table": "VehicleLocation",
+      "neon": 0,
+      "vps": 0,
+      "match": true
+    }
+  ],
+  "all_counts_match": true,
+  "fk_match": true,
+  "pk_match": true,
+  "sequences": [
+    "BlogCategory_id_seq=1",
+    "BlogPost_id_seq=20",
+    "BlogTag_id_seq=null",
+    "Booking_id_seq=2",
+    "LocationService_id_seq=null",
+    "Location_id_seq=12",
+    "MediaAsset_id_seq=null",
+    "Redirect_id_seq=null",
+    "Route_id_seq=null",
+    "SeasonalPrice_id_seq=null",
+    "SeoPage_id_seq=171",
+    "Service_id_seq=9",
+    "VehicleLocation_id_seq=null",
+    "Vehicle_id_seq=141"
+  ],
+  "owners": [
+    "OWNER=BlogCategory:aroracars_app",
+    "OWNER=BlogPost:aroracars_app",
+    "OWNER=BlogPostTag:aroracars_app",
+    "OWNER=BlogTag:aroracars_app",
+    "OWNER=Booking:aroracars_app",
+    "OWNER=Location:aroracars_app",
+    "OWNER=LocationService:aroracars_app",
+    "OWNER=MediaAsset:aroracars_app",
+    "OWNER=PageOverride:aroracars_app",
+    "OWNER=Redirect:aroracars_app",
+    "OWNER=Route:aroracars_app",
+    "OWNER=SeasonalPrice:aroracars_app",
+    "OWNER=SeoPage:aroracars_app",
+    "OWNER=Service:aroracars_app",
+    "OWNER=SiteSetting:aroracars_app",
+    "OWNER=Vehicle:aroracars_app",
+    "OWNER=VehicleLocation:aroracars_app"
+  ],
+  "neon_unchanged": true,
+  "dns_unchanged": true,
+  "cutover_done": false
+}

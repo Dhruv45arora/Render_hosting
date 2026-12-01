@@ -8,6 +8,18 @@ const nextConfig = {
     deviceSizes: [640, 750, 828, 1080, 1200],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
     minimumCacheTTL: 60 * 60 * 24 * 30,
+    // CDN / R2 public hosts (set NEXT_PUBLIC_MEDIA_BASE_URL after upload)
+    remotePatterns: [
+      { protocol: "https", hostname: "cdn.aroracars.com", pathname: "/**" },
+      { protocol: "https", hostname: "*.r2.dev", pathname: "/**" },
+      {
+        protocol: "https",
+        hostname: "pub-97aa06f84fee4faf8ee3253995fb1260.r2.dev",
+        pathname: "/**",
+      },
+      { protocol: "https", hostname: "aroracars.com", pathname: "/images/**" },
+      { protocol: "https", hostname: "www.aroracars.com", pathname: "/images/**" },
+    ],
   },
   compress: true,
   reactStrictMode: true,
