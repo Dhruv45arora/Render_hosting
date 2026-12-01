@@ -88,8 +88,12 @@ export default function Header({ phone }: { phone: string }) {
   return (
     <header className={`ac-header${open ? " ac-header-open" : ""}`}>
       <nav className="ac-nav" aria-label="Primary">
-        <Link href="/" className="ac-logo" onClick={() => setOpen(false)}>
-          ARORA<span>CARS</span>
+        <Link href="/" className="ac-logo" onClick={() => setOpen(false)} aria-label="Arora Cars home">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/logo192.png" alt="" className="ac-logo-mark" width={36} height={36} />
+          <span className="ac-logo-text">
+            ARORA<span>CARS</span>
+          </span>
         </Link>
         <ul className="ac-nav-links">
           {links.map((l) => (

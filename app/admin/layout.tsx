@@ -23,7 +23,11 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     <div className={`admin-shell ${isCeo ? "admin-shell-ceo" : ""}`}>
       <aside className="admin-side">
         <div className="ac-logo" style={{ marginBottom: 8 }}>
-          ARORA<span>CARS</span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/logo192.png" alt="" className="ac-logo-mark" width={32} height={32} />
+          <span className="ac-logo-text">
+            ARORA<span>CARS</span>
+          </span>
         </div>
         <p style={{ fontSize: 12, opacity: 0.7, margin: "0 0 16px" }}>
           {isCeo ? "CEO command desk" : "Full admin · CMS"}

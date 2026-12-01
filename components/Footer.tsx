@@ -13,7 +13,11 @@ export default function Footer({ phone, email }: { phone: string; email: string 
       <div className="container ac-footer-grid">
         <div>
           <div className="ac-logo">
-            ARORA<span>CARS</span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/logo192.png" alt="" className="ac-logo-mark" width={40} height={40} />
+            <span className="ac-logo-text">
+              ARORA<span>CARS</span>
+            </span>
           </div>
           <p>
             {partnerHub
