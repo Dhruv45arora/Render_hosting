@@ -1,4 +1,11 @@
 import { prisma } from "./prisma";
+import {
+  importLegacyLeadEvents,
+  leadClickTotals,
+  listAllLeadClicks,
+  recordLeadClick,
+  topLeadPathsFromDb,
+} from "./lead-clicks";
 
 export type PathLeadStats = {
   calls: number;
@@ -33,12 +40,11 @@ export type AnalyticsBlob = {
   totalUniques: number;
   totalCalls: number;
   totalWa: number;
-  /** Newest-first log of individual WA/Call taps (capped). */
+  /** Legacy capped JSON log — new taps go to LeadClick table permanently. */
   leadEvents?: LeadClickEvent[];
 };
 
 const KEY = "analytics_v1";
-const MAX_LEAD_EVENTS = 200;
 
 function emptyDay(): DayStats {
   return { views: 0, uniques: 0, calls: 0, wa: 0 };
@@ -106,16 +112,19 @@ export async function recordAnalyticsEvent(input: {
     day.paths[safe] = p;
 
     const at = input.at && !Number.isNaN(Date.parse(input.at)) ? input.at : new Date().toISOString();
-    const evt: LeadClickEvent = {
-      at,
-      kind: input.call ? "call" : "wa",
-      path: safe,
-      ip: input.ip || undefined,
-      visitor: input.visitor || undefined,
-      session: input.session || undefined,
-    };
-    const prev = data.leadEvents || [];
-    data.leadEvents = [evt, ...prev].slice(0, MAX_LEAD_EVENTS);
+    // Permanent store (never capped). Cookie JSON no longer holds the tap log.
+    try {
+      await recordLeadClick({
+        kind: input.call ? "call" : "wa",
+        path: safe,
+        ip: input.ip,
+        visitor: input.visitor,
+        session: input.session,
+        at,
+      });
+    } catch {
+      /* table may not exist until db push — totals still update above */
+    }
   }
   data.days[input.day] = day;
 
@@ -163,6 +172,48 @@ export function toCookieTrafficData(data: AnalyticsBlob) {
     rows: analyticsDayRows(data),
     topPaths: topLeadPaths(data),
     recentLeads: recentLeadEvents(data, 50),
+  };
+}
+
+/** Admin traffic payload — WA/Call rows from permanent LeadClick table (full history). */
+export async function loadAdminTrafficData() {
+  const data = await readAnalytics();
+  // One-time style: copy any leftover JSON events into LeadClick (idempotent).
+  if (data.leadEvents?.length) {
+    try {
+      await importLegacyLeadEvents(data.leadEvents);
+    } catch {
+      /* ignore until table exists */
+    }
+  }
+
+  let recentLeads = recentLeadEvents(data, 50);
+  let topPaths = topLeadPaths(data);
+  let totalCalls = data.totalCalls;
+  let totalWa = data.totalWa;
+
+  try {
+    const [fromDb, paths, totals] = await Promise.all([
+      listAllLeadClicks(10000),
+      topLeadPathsFromDb(100),
+      leadClickTotals(),
+    ]);
+    if (fromDb.length) recentLeads = fromDb;
+    if (paths.length) topPaths = paths;
+    totalCalls = Math.max(totalCalls, totals.calls);
+    totalWa = Math.max(totalWa, totals.wa);
+  } catch {
+    /* LeadClick table not ready yet */
+  }
+
+  return {
+    totalViews: data.totalViews,
+    totalUniques: data.totalUniques,
+    totalCalls,
+    totalWa,
+    rows: analyticsDayRows(data),
+    topPaths,
+    recentLeads,
   };
 }
 

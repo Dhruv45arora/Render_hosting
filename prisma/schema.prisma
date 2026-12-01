@@ -95,6 +95,23 @@ model SiteSetting {
   value String
 }
 
+/// Permanent Call / WhatsApp tap log (no cookie). Never capped / never deleted by app.
+model LeadClick {
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now())
+  /// call | wa
+  kind      String
+  path      String   @default("/")
+  ip        String   @default("")
+  visitor   String   @default("")
+  session   String   @default("")
+
+  @@index([createdAt])
+  @@index([kind])
+  @@index([path])
+  @@index([visitor])
+}
+
 model PageOverride {
   slug         String @id
   heroText     String @default("")
@@ -377,4 +394,39 @@ model Redirect {
 
   @@index([active])
   @@index([newPath])
+}
+
+/// Vehicle-owner partnership leads from /attach-your-car
+model VehiclePartnerLead {
+  id                Int      @id @default(autoincrement())
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  /// new | under_review | contacted | approved | rejected
+  status            String   @default("new")
+  name              String
+  phone             String
+  email             String   @default("")
+  city              String
+  brand             String
+  model             String
+  year              String   @default("")
+  registrationNo    String   @default("")
+  category          String   @default("")
+  fuel              String   @default("")
+  transmission      String   @default("")
+  /// self_drive | chauffeur | both
+  serviceType       String   @default("both")
+  availabilityNote  String   @default("")
+  insuranceValid    String   @default("")
+  permitNote        String   @default("")
+  message           String   @default("")
+  /// Comma-separated private R2 object keys (not public URLs)
+  photoKeys         String   @default("")
+  rcKey             String   @default("")
+  consent           Boolean  @default(false)
+  ip                String   @default("")
+
+  @@index([status])
+  @@index([createdAt])
+  @@index([phone])
 }

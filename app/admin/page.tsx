@@ -5,7 +5,12 @@ import { getAdminRole } from "@/lib/auth";
 import { getSettings } from "@/lib/settings";
 import { CATEGORY_LABELS } from "@/lib/constants";
 import CeoDashboard, { type PieSlice } from "@/components/admin/CeoDashboard";
-import { readAnalytics, summarizeLastDays, toCookieTrafficData } from "@/lib/analytics";
+import {
+  loadAdminTrafficData,
+  readAnalytics,
+  summarizeLastDays,
+  toCookieTrafficData,
+} from "@/lib/analytics";
 import CookieTrafficTable from "@/components/admin/CookieTrafficTable";
 
 export const dynamic = "force-dynamic";
@@ -129,7 +134,7 @@ export default async function AdminHome() {
     blogs,
     vehicleLinks,
     settings,
-    analytics,
+    traffic,
   ] = await Promise.all([
     prisma.vehicle.count({ where: { status: { not: "ARCHIVED" } } }),
     prisma.booking.count(),
@@ -140,7 +145,7 @@ export default async function AdminHome() {
     prisma.blogPost.count({ where: { status: { not: "ARCHIVED" } } }),
     prisma.vehicleLocation.count({ where: { active: true } }),
     prisma.siteSetting.findMany(),
-    readAnalytics(),
+    loadAdminTrafficData(),
   ]);
 
   return (
@@ -196,12 +201,12 @@ export default async function AdminHome() {
           <Link href="/admin/settings">Contact settings</Link>
         </div>
         <div className="ac-card">
-          <h3>{analytics.totalViews}</h3>
+          <h3>{traffic.totalViews}</h3>
           <p>Cookie page views</p>
-          <Link href="/admin/traffic">Daily table</Link>
+          <Link href="/admin/traffic">WA / Call log</Link>
         </div>
       </div>
-      <CookieTrafficTable data={toCookieTrafficData(analytics)} />
+      <CookieTrafficTable data={traffic} showLeads />
     </div>
   );
 }

@@ -11,10 +11,13 @@ import { getSettings } from "@/lib/settings";
 import { landingPageSchemas } from "@/lib/schema-org";
 import { ADDRESS_LINE, phoneHref, SITE_URL, whatsappHref } from "@/lib/constants";
 import VehicleCard from "@/components/VehicleCard";
+import ServiceGallery from "@/components/ServiceGallery";
 import FaqList from "@/components/FaqList";
 import JsonLd from "@/components/JsonLd";
 import QuoteForm from "@/components/QuoteForm";
 import { prisma } from "@/lib/prisma";
+import { absoluteMediaUrl, mediaUrl } from "@/lib/media-url";
+import { resolveServiceGallery } from "@/data/service-galleries";
 
 function LinkedText({ text }: { text: string }) {
   const re = /\[([^\]]+)\]\((https:\/\/tirupati-technologies\.com[^)\s]*|\/[a-z0-9\-/]+)\)/g;
@@ -59,7 +62,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
       title: page.title,
       description: page.description,
       url: `${SITE_URL}${canonicalPath}`,
-      images: page.heroImage ? [page.heroImage] : undefined,
+      images: page.heroImage ? [absoluteMediaUrl(page.heroImage)] : undefined,
     },
   };
 }
@@ -199,29 +202,33 @@ export default async function LandingPage({ params }: { params: { slug: string }
       {page.heroImage ? (
         <section className="ac-section" style={{ paddingTop: 0 }}>
           <div className="container" style={{ maxWidth: 960 }}>
-            {page.heroImage.startsWith("/") && !page.heroImage.startsWith("//") ? (
-              <Image
-                src={page.heroImage}
-                alt={`${page.h1} — Arora Cars`}
-                width={1200}
-                height={675}
-                sizes="(max-width: 960px) 100vw, 960px"
-                quality={72}
-                priority
-                style={{ width: "100%", height: "auto", borderRadius: 8, display: "block", objectFit: "cover" }}
-              />
-            ) : (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={page.heroImage}
-                alt={`${page.h1} — Arora Cars`}
-                width={1200}
-                height={675}
-                fetchPriority="high"
-                decoding="async"
-                style={{ width: "100%", height: "auto", borderRadius: 8, display: "block", objectFit: "cover" }}
-              />
-            )}
+            {(() => {
+              const hero = mediaUrl(page.heroImage);
+              const useNext = (hero.startsWith("/") && !hero.startsWith("//")) || hero.startsWith("https://");
+              return useNext ? (
+                <Image
+                  src={hero}
+                  alt={`${page.h1} — Arora Cars`}
+                  width={1200}
+                  height={675}
+                  sizes="(max-width: 960px) 100vw, 960px"
+                  quality={72}
+                  priority
+                  style={{ width: "100%", height: "auto", borderRadius: 8, display: "block", objectFit: "cover" }}
+                />
+              ) : (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={hero}
+                  alt={`${page.h1} — Arora Cars`}
+                  width={1200}
+                  height={675}
+                  fetchPriority="high"
+                  decoding="async"
+                  style={{ width: "100%", height: "auto", borderRadius: 8, display: "block", objectFit: "cover" }}
+                />
+              );
+            })()}
           </div>
         </section>
       ) : null}
@@ -283,33 +290,17 @@ export default async function LandingPage({ params }: { params: { slug: string }
         </section>
       )}
 
-      {page.gallery && page.gallery.length > 0 && (
-        <section className="ac-section alt">
-          <div className="ac-section-head">
-            <h2>On the road</h2>
-            <p className="ac-section-sub">Reference photos — confirm the exact vehicle class when you book.</p>
-          </div>
-          <div className="ac-grid cols-2 container" style={{ maxWidth: 960 }}>
-            {page.gallery.map((img) => (
-              <figure key={img.src + img.alt} style={{ margin: 0 }}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={img.src}
-                  alt={img.alt}
-                  width={800}
-                  height={500}
-                  loading="lazy"
-                  decoding="async"
-                  style={{ width: "100%", height: "auto", borderRadius: 8, display: "block", objectFit: "cover" }}
-                />
-                <figcaption className="va-muted" style={{ marginTop: 8 }}>
-                  {img.alt}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </section>
-      )}
+      {(() => {
+        const gallery = resolveServiceGallery(page.slug, page.gallery);
+        if (gallery.length === 0) return null;
+        return (
+          <ServiceGallery
+            images={gallery}
+            title="Photo gallery"
+            subtitle="Reference photos of vehicle classes and trip context — confirm the exact unit when you book."
+          />
+        );
+      })()}
 
       {partnerCity && (
         <section className="ac-section alt" id="quote">

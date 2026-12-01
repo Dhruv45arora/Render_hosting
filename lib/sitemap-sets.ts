@@ -135,6 +135,11 @@ export function landingEntries(): Record<SitemapName, SitemapEntry[]> {
     changefreq: "weekly",
     priority: "0.6",
   });
+  pushUnique(out, seen, "sitemap-services.xml", {
+    loc: abs("/attach-your-car"),
+    changefreq: "monthly",
+    priority: "0.7",
+  });
 
   for (const page of LANDING_PAGES) {
     const bucket = landingBucket(page.slug, page.type);

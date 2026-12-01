@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CATEGORY_LABELS, formatInr, whatsappHref } from "@/lib/constants";
 import { vehicleImageAlt } from "@/data/vehicle-images";
+import { mediaUrl } from "@/lib/media-url";
 
 export type CardVehicle = {
   slug: string;
@@ -17,6 +18,7 @@ export type CardVehicle = {
 };
 
 function useNextImage(src: string) {
+  if (src.startsWith("http://") || src.startsWith("https://")) return true;
   return src.startsWith("/") && !src.startsWith("//") && !src.startsWith("/uploads/");
 }
 
@@ -36,14 +38,15 @@ export default function VehicleCard({
     `Hi Arora Cars, I want to book ${vehicle.name} in Dehradun.`
   );
   const alt = vehicleImageAlt({ name: vehicle.name, category: vehicle.category });
-  const optimized = useNextImage(vehicle.image);
+  const imgSrc = mediaUrl(vehicle.image);
+  const optimized = useNextImage(imgSrc);
 
   return (
     <article className="vc">
       <Link href={`/rent/${vehicle.slug}`} className="vc-imgwrap">
         {optimized ? (
           <Image
-            src={vehicle.image}
+            src={imgSrc}
             alt={alt}
             width={640}
             height={400}
@@ -55,7 +58,7 @@ export default function VehicleCard({
         ) : (
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            src={vehicle.image}
+            src={imgSrc}
             alt={alt}
             width={640}
             height={400}

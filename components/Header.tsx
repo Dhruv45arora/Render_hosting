@@ -46,6 +46,17 @@ function IconClose({ size = 22 }: { size?: number }) {
   );
 }
 
+function IconCar({ size = 16 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+      <path d="M3 13l2-5a2 2 0 012-1h10a2 2 0 012 1l2 5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M5 13h14v4H5z" strokeLinejoin="round" />
+      <circle cx="7.5" cy="17.5" r="1.5" />
+      <circle cx="16.5" cy="17.5" r="1.5" />
+    </svg>
+  );
+}
+
 export default function Header({ phone }: { phone: string }) {
   const [open, setOpen] = useState(false);
   const partnerHub = isWave1PartnerPath(usePathname() || "");
@@ -60,7 +71,7 @@ export default function Header({ phone }: { phone: string }) {
 
   return (
     <header className="ac-header">
-      <nav className="ac-nav container">
+      <nav className="ac-nav" aria-label="Primary">
         <Link href="/" className="ac-logo" onClick={() => setOpen(false)}>
           ARORA<span>CARS</span>
         </Link>
@@ -71,9 +82,22 @@ export default function Header({ phone }: { phone: string }) {
             </li>
           ))}
         </ul>
-        <a className="ac-nav-call" href={phoneHref(phone)}>
-          <IconPhone /> {display}
-        </a>
+        <div className="ac-nav-actions">
+          {!partnerHub && (
+            <Link
+              href="/attach-your-car"
+              className="ac-nav-partner"
+              onClick={() => setOpen(false)}
+              aria-label="Give your car on rent"
+            >
+              <IconCar />
+              <span className="ac-nav-partner-text">Give your car on rent</span>
+            </Link>
+          )}
+          <a className="ac-nav-call" href={phoneHref(phone)}>
+            <IconPhone /> {display}
+          </a>
+        </div>
         <button
           className="ac-burger"
           onClick={() => setOpen(!open)}
@@ -89,6 +113,12 @@ export default function Header({ phone }: { phone: string }) {
             {l.label}
           </Link>
         ))}
+        {!partnerHub && (
+          <Link href="/attach-your-car" className="ac-mobile-partner" onClick={() => setOpen(false)}>
+            <IconCar size={18} />
+            <span>Give your car on rent</span>
+          </Link>
+        )}
         <a href={phoneHref(phone)} onClick={() => setOpen(false)}>
           Call {display}
         </a>

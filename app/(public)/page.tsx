@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import VehicleCard from "@/components/VehicleCard";
 import VehicleSearch from "@/components/VehicleSearch";
+import QuoteForm from "@/components/QuoteForm";
 import { getFeaturedVehicles } from "@/lib/queries";
 import { getSettings } from "@/lib/settings";
 import { CATEGORY_HUBS, phoneHref, SITE_URL, whatsappHref } from "@/lib/constants";
 import JsonLd from "@/components/JsonLd";
 import { localBusinessSchema } from "@/lib/schema-org";
+import { mediaUrl } from "@/lib/media-url";
 
 export const revalidate = 60;
 
@@ -45,26 +47,53 @@ const UK_DEALS = [
   { href: "/three-wheeler-auto-rental-dehradun", title: "Auto / e-rickshaw", blurb: "City passenger & day packages." },
 ];
 
+const WHY = [
+  {
+    title: "No delays",
+    body: "Clear pickup windows for Clock Tower, ISBT, railway and Jolly Grant — confirmed on the call before you leave.",
+  },
+  {
+    title: "Premium support",
+    body: "One Dehradun desk for self drive, chauffeur, bikes, scooty, autos and Tempo — WhatsApp or phone, same number.",
+  },
+  {
+    title: "Hill-ready fleet",
+    body: "Cars and bikes listed for Mussoorie, Rishikesh, Haridwar and Char Dham runs from the live garage.",
+  },
+  {
+    title: "Diverse selection",
+    body: "Hatchbacks to Innova, Fortuner, Bullet, Activa, auto and Tempo Traveller — book what you actually need.",
+  },
+];
+
 export default async function HomePage() {
   const [vehicles, settings] = await Promise.all([getFeaturedVehicles(8), getSettings()]);
   const wa = whatsappHref(settings.whatsapp, "Hi Arora Cars, I want to book a vehicle in Dehradun.");
+  const heroImg = mediaUrl("/images/destinations/mussoorie-hills.jpg");
+  const whyImg = mediaUrl("/images/fleet/luxury-sedan-black.jpg");
+  const promoCar = mediaUrl("/images/fleet/luxury-suv-white.jpg");
+  const promoSuv = mediaUrl("/images/fleet/suv-fortuner-white.jpg");
 
   return (
     <main>
       <JsonLd data={localBusinessSchema(settings.phone, settings.email)} />
-      <section className="rd-hero" id="top">
+
+      <section
+        className="rd-hero"
+        id="top"
+        style={{ backgroundImage: `url(${heroImg})` }}
+      >
         <div className="rd-hero-inner container">
           <div>
-            <div className="rd-eyebrow">DEHRADUN · UTTARAKHAND</div>
+            <div className="rd-eyebrow">Dehradun · Uttarakhand</div>
             <h1 className="rd-hero-title">
               ARORA
               <br />
               CARS
             </h1>
             <p className="rd-hero-sub">
-              Car, bike and scooty rental from Dehradun — self drive or with driver — for Mussoorie,
-              Rishikesh, Haridwar and Char Dham. Same desk for Uttarakhand taxi quotes. Call or
-              WhatsApp — we pick up.
+              Premium car, bike and scooty rental from Dehradun — self drive or with driver — for
+              Mussoorie, Rishikesh, Haridwar and Char Dham. Same desk for Uttarakhand taxi quotes.
             </p>
             <VehicleSearch variant="hero" />
             <div className="rd-hero-actions">
@@ -81,7 +110,7 @@ export default async function HomePage() {
           </div>
           <div className="rd-board">
             <div className="rd-board-head">
-              <span>NEXT DEPARTURES</span>
+              <span>POPULAR ROUTES</span>
               <span style={{ color: "#7ee787" }}>● LIVE</span>
             </div>
             {ROUTES.map((r) => (
@@ -95,6 +124,20 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      <div className="book-bar">
+        <div className="book-bar-panel">
+          <QuoteForm
+            variant="bar"
+            defaultCity="Dehradun"
+            whatsapp={settings.whatsapp}
+            submitLabel="Book Now"
+            sourceSlug=""
+            pageType="home"
+            intent="booking-bar"
+          />
+        </div>
+      </div>
 
       <section className="lead-band">
         <div className="container lead-band-inner">
@@ -121,7 +164,28 @@ export default async function HomePage() {
 
       <section className="ac-section">
         <div className="ac-section-head">
-          <span className="ac-section-badge">01 — WHAT WE RENT</span>
+          <span className="ac-section-badge">Why Arora Cars</span>
+          <h2>Premium rental, local desk</h2>
+          <p className="ac-section-sub">
+            Built for hill roads and city pickups — not a marketplace of anonymous listings.
+          </p>
+        </div>
+        <div className="container why-grid">
+          <div className="why-photo" style={{ backgroundImage: `url(${whyImg})` }} role="img" aria-label="Arora Cars vehicle" />
+          <div className="why-cards">
+            {WHY.map((item) => (
+              <article className="why-card" key={item.title}>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="ac-section alt">
+        <div className="ac-section-head">
+          <span className="ac-section-badge">What we rent</span>
           <h2>Vehicle rental from Dehradun</h2>
           <p className="ac-section-sub">
             Open a hub for the service you need — then book a live vehicle. Search above if you
@@ -138,9 +202,9 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="ac-section alt">
+      <section className="ac-section">
         <div className="ac-section-head">
-          <span className="ac-section-badge">02 — FEATURED FLEET</span>
+          <span className="ac-section-badge">Our fleet</span>
           <h2>Available to book</h2>
         </div>
         <div className="ac-grid cols-4 container">
@@ -163,9 +227,38 @@ export default async function HomePage() {
         </p>
       </section>
 
+      <section className="ac-section alt">
+        <div className="container" style={{ display: "grid", gap: 24 }}>
+          <div className="promo-dark">
+            <div className="promo-dark-copy">
+              <h2>Save time with our rental desk</h2>
+              <p>
+                One call for self drive or chauffeur cars, bikes, scooty and Tempo — confirmed from
+                the Dehradun garage before you travel.
+              </p>
+              <a className="rd-btn-signal" href={phoneHref(settings.phone)}>
+                Book now
+              </a>
+            </div>
+            <div className="promo-dark-media" style={{ backgroundImage: `url(${promoCar})` }} />
+          </div>
+          <div className="promo-photo" style={{ backgroundImage: `url(${promoSuv})` }}>
+            <div className="promo-photo-copy">
+              <h2>SUVs &amp; Innova for every journey</h2>
+              <p style={{ margin: "0 0 18px", opacity: 0.88, lineHeight: 1.55 }}>
+                Hill runs, family trips and airport transfers — ask for today&apos;s availability.
+              </p>
+              <Link className="rd-btn-outline" href="/suv-rental-dehradun">
+                Browse SUVs
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="ac-section">
         <div className="ac-section-head">
-          <span className="ac-section-badge">03 — PICKUP & GUIDES</span>
+          <span className="ac-section-badge">Pickup &amp; guides</span>
           <h2>Airport, station and trip notes</h2>
         </div>
         <div className="ac-grid cols-3 container">
@@ -182,7 +275,7 @@ export default async function HomePage() {
             <p>Car or Innova pickup after your Volvo or hill bus — pin on WhatsApp.</p>
           </Link>
           <Link href="/blog" className="ac-card">
-            <h3>Travel & rental guides</h3>
+            <h3>Travel &amp; rental guides</h3>
             <p>Documents, Mussoorie tips, Char Dham vehicles and more.</p>
           </Link>
           <Link href="/chauffeur-driven-car-rental-dehradun" className="ac-card">
@@ -210,7 +303,7 @@ export default async function HomePage() {
 
       <section className="ac-section alt">
         <div className="ac-section-head">
-          <span className="ac-section-badge">04 — UTTARAKHAND</span>
+          <span className="ac-section-badge">Uttarakhand</span>
           <h2>Dehradun desk · wider Uttarakhand deals</h2>
           <p className="ac-section-sub">
             Fleet rental is Dehradun-led. Taxi and route pages cover Mussoorie, Rishikesh, Haridwar,
@@ -229,7 +322,7 @@ export default async function HomePage() {
 
       <section className="rd-section rd-section-dark">
         <div className="container">
-          <span className="rd-tag rd-tag-light">05 — TRUST</span>
+          <span className="rd-tag rd-tag-light">Trust</span>
           <h2>A desk that answers the phone</h2>
           <div className="trust" style={{ marginTop: 28 }}>
             <span>{settings.fleetCount} vehicles listed</span>

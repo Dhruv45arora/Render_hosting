@@ -1,26 +1,19 @@
 import type { Metadata } from "next";
-import { Anton, IBM_Plex_Mono, Work_Sans } from "next/font/google";
+import { Manrope, Outfit } from "next/font/google";
 import { SITE_NAME, SITE_URL } from "@/lib/constants";
 import "./globals.css";
 
-const anton = Anton({
-  weight: "400",
+const outfit = Outfit({
+  weight: ["500", "600", "700", "800"],
   subsets: ["latin"],
-  variable: "--font-anton",
+  variable: "--font-outfit",
   display: "swap",
 });
 
-const workSans = Work_Sans({
+const manrope = Manrope({
   weight: ["400", "500", "600", "700", "800"],
   subsets: ["latin"],
-  variable: "--font-work",
-  display: "swap",
-});
-
-const ibmPlexMono = IBM_Plex_Mono({
-  weight: ["400", "500", "600", "700"],
-  subsets: ["latin"],
-  variable: "--font-ibm",
+  variable: "--font-manrope",
   display: "swap",
 });
 
@@ -38,8 +31,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={`${anton.variable} ${workSans.variable} ${ibmPlexMono.variable}`}>
-      <body className={workSans.className}>{children}</body>
+    <html lang="en-IN" className={`${outfit.variable} ${manrope.variable}`}>
+      <body className={manrope.className}>{children}</body>
     </html>
   );
 }

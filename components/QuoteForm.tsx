@@ -12,6 +12,7 @@ export default function QuoteForm({
   sourceSlug = "",
   pageType = "",
   intent = "",
+  variant = "default",
 }: {
   defaultCity: string;
   whatsapp: string;
@@ -22,6 +23,8 @@ export default function QuoteForm({
   sourceSlug?: string;
   pageType?: string;
   intent?: string;
+  /** Compact homepage booking strip — same API contract as default. */
+  variant?: "default" | "bar";
 }) {
   const [status, setStatus] = useState<"idle" | "ok" | "err">("idle");
   const [busy, setBusy] = useState(false);
@@ -60,6 +63,46 @@ export default function QuoteForm({
     } finally {
       setBusy(false);
     }
+  }
+
+  if (variant === "bar") {
+    return (
+      <form className="ac-form book-bar-form" onSubmit={onSubmit} id="quote-bar">
+        {sourceSlug ? <input type="hidden" name="sourceSlug" value={sourceSlug} /> : null}
+        <label>
+          Pick up address
+          <input name="pickup" required placeholder="Clock Tower, hotel, airport…" />
+        </label>
+        <label>
+          Pick up date
+          <input name="startDate" type="date" required aria-label="Pick up date" />
+        </label>
+        <label>
+          Drop-off / city
+          <input name="city" required defaultValue={defaultCity} autoComplete="address-level2" />
+        </label>
+        <label>
+          Drop-off date
+          <input name="endDate" type="date" required aria-label="Drop-off date" />
+        </label>
+        <label>
+          Your name
+          <input name="name" required placeholder="Full name" autoComplete="name" />
+        </label>
+        <label>
+          Phone
+          <input name="phone" required placeholder="WhatsApp number" autoComplete="tel" />
+        </label>
+        <button type="submit" disabled={busy}>
+          {busy ? "Sending…" : submitLabel}
+        </button>
+        <p className="book-bar-note">
+          Saves your request and opens WhatsApp. Dehradun fleet only when city is Dehradun.
+          {status === "ok" ? " Request saved." : ""}
+          {status === "err" ? " Could not save — WhatsApp us directly." : ""}
+        </p>
+      </form>
+    );
   }
 
   return (

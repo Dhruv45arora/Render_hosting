@@ -162,11 +162,11 @@ export const PAGE_ENRICHMENTS: Record<string, PageEnrichment> = {
       },
       {
  heading: "Bullet on rent in Dehradun",
- body: "Classic / Bullet 350 is our most requested tourist bike for Mall Road photos and the Mussoorie climb. Confirm dates early for weekends — stock is limited.",
+ body: "Classic / Bullet 350 is our most requested tourist bike for Mall Road photos and the Mussoorie climb. Open the <a href=\"/rent/royal-enfield-bullet-rental-dehradun\">Bullet 350 rental card</a> for deposit and daily rate, then WhatsApp dates — peak weekends sell out.",
  },
  {
  heading: "Himalayan bike rental",
- body: "Himalayan suits Chakrata, longer ridge days and guests who want more travel luggage than a Classic. We brief gearing, return-by time and weather before handover.",
+ body: "Himalayan suits Chakrata, longer ridge days and guests who want more travel luggage than a Classic. See the <a href=\"/rent/royal-enfield-himalayan-dehradun\">Himalayan rental card</a> for package notes; we brief gearing, return-by time and weather before handover.",
  },
  {
  heading: "Pickup near Clock Tower, railway or ISBT",
@@ -179,6 +179,14 @@ export const PAGE_ENRICHMENTS: Record<string, PageEnrichment> = {
       {
  heading: "Scooty vs bike · duration and fuel",
  body: "City food runs often prefer Activa (scooty hub). Mussoorie or highway two-up usually needs a motorcycle. Daily hire is standard; weekly packages are labelled on cards. Fuel is not included unless agreed. Walk around lights, brakes and tyres at handover.",
+ },
+ {
+ heading: "Bike rental vs taxi for hill trips",
+ body: "Self-drive bike when you want the ride itself (Mussoorie climb, ridge days). Choose a <a href=\"/taxi\">chauffeur taxi</a> or <a href=\"/car-rental-dehradun\">car rental</a> when you have luggage, elderly passengers, night returns, or airport timing you do not want to manage on two wheels. Route examples: <a href=\"/bike-rental-dehradun-to-mussoorie\">bike toward Mussoorie</a> vs <a href=\"/dehradun-to-mussoorie-taxi\">Dehradun–Mussoorie taxi</a>.",
+ },
+ {
+ heading: "Partner bike enquiries outside Dehradun",
+ body: "Live fleet cards below are Dehradun desk bikes. For Rishikesh, Haridwar, Mussoorie or Nainital two-wheeler enquiries we coordinate a local partner quote — see those city pages from our related links. We do not claim an Arora Cars garage in every town.",
  },
  ],
  faqs: [
@@ -199,6 +207,10 @@ export const PAGE_ENRICHMENTS: Record<string, PageEnrichment> = {
  a: "Clock Tower / Paltan Bazaar is our usual desk. Railway exit and ISBT pickup are by arrangement — share train or bus time so we are waiting with the bike.",
  },
  {
+ q: "When should I book a taxi instead of a bike?",
+ a: "Airport timing, heavy luggage, night hill roads, or passengers who prefer not to ride — use our taxi or car-with-driver pages instead.",
+ },
+ {
  q: "How do I book a bike?",
  a: `Call or WhatsApp ${P} with dates, pickup point and the model. Or open a vehicle card below and send the form.`,
       },
@@ -206,8 +218,14 @@ export const PAGE_ENRICHMENTS: Record<string, PageEnrichment> = {
     relatedSlugs: [
       "scooty-on-rent-dehradun",
       "bike-rental-dehradun-to-mussoorie",
+      "bike-rental-dehradun-to-rishikesh",
       "bike-rental-near-isbt-dehradun",
- "car-rental-near-clock-tower-dehradun",
+      "bike-rental-near-clock-tower-dehradun",
+      "bike-rental-in-rishikesh",
+      "bike-rental-in-haridwar",
+      "car-rental-near-clock-tower-dehradun",
+      "dehradun-to-mussoorie-taxi",
+      "taxi",
       "documents-required-self-drive",
       "car-rental-pricing-dehradun",
       "how-to-book",
@@ -231,12 +249,12 @@ export const PAGE_ENRICHMENTS: Record<string, PageEnrichment> = {
  "The phrase people actually search: scooty on rent in Dehradun. Activa 6G, Activa 125, Jupiter, Access and Dio — delivered at the railway station, Clock Tower area or ISBT by arrangement. Starting rates are on each card; confirm before you pay an advance.",
     sections: [
       {
-        heading: "Why tourists search “scooty on rent in Dehradun”",
-        body: "An Activa is the lowest-stress way to do Paltan Bazaar, Robber's Cave, Sahastradhara and evening food runs if you are not taking a car. Activa 6G and Activa 125 are our highest-stock models; Jupiter, Access and Dio are alternatives when Activa is booked out.",
-      },
-      {
+ heading: "Why tourists search “scooty on rent in Dehradun”",
+ body: "An Activa is the lowest-stress way to do Paltan Bazaar, Robber's Cave, Sahastradhara and evening food runs if you are not taking a car. Start with the <a href=\"/rent/activa-6g-dehradun\">Activa 6G</a> or <a href=\"/rent/honda-activa-125-dehradun\">Activa 125</a> cards; Jupiter, Access and Dio are alternatives when Activa is booked out.",
+ },
+ {
  heading: "Best scooty for first-time tourists — Activa 6G vs 125",
- body: "Most first-time visitors are fine on <strong>Activa 6G</strong> for city loops. Choose <strong>Activa 125</strong> if you are two-up with a backpack or want a bit more pull on gentle climbs. This page is for <em>renting</em> a scooty — not buying one. See our short comparison guide, then book from the cards below.",
+ body: "Most first-time visitors are fine on <strong>Activa 6G</strong> for city loops. Choose <strong>Activa 125</strong> if you are two-up with a backpack or want a bit more pull on gentle climbs. This page is for <em>renting</em> a scooty — not buying one. Book from the cards below or ask for a weekly package on WhatsApp.",
  },
  {
  heading: "Railway station, Clock Tower and ISBT pickup",
@@ -249,6 +267,10 @@ export const PAGE_ENRICHMENTS: Record<string, PageEnrichment> = {
       {
         heading: "Scooter rental, documents and deposit",
         body: "Scooter rental in Dehradun means this Activa and scooty fleet. You need a two-wheeler licence, a photo ID, and the refundable deposit shown on the model. Daily hire is standard; a weekly Activa package is listed separately when you want several days. Fuel is extra unless agreed.",
+      },
+      {
+        heading: "Scooty rental vs taxi",
+        body: "Use a scooty for short city hops when you want independence. Use a <a href=\"/taxi-service-in-dehradun\">Dehradun taxi</a> or <a href=\"/dehradun-airport-taxi\">airport taxi</a> for Jolly Grant arrivals, late nights, or when luggage will not fit on a floorboard. Self-drive cars stay on the <a href=\"/car-rental-dehradun\">car rental hub</a>.",
       },
     ],
  faqs: [
@@ -280,9 +302,12 @@ export const PAGE_ENRICHMENTS: Record<string, PageEnrichment> = {
     relatedSlugs: [
       "scooty-rental-near-railway-station-dehradun",
       "bike-rental-dehradun",
- "bike-rental-near-clock-tower-dehradun",
- "bike-rental-near-isbt-dehradun",
- "car-rental-dehradun",
+      "bike-rental-near-clock-tower-dehradun",
+      "bike-rental-near-isbt-dehradun",
+      "scooty-rental-in-rishikesh",
+      "car-rental-dehradun",
+      "taxi-service-in-dehradun",
+      "dehradun-airport-taxi",
       "car-rental-dehradun-sahastradhara",
       "how-to-book",
       "car-rental-pricing-dehradun",
@@ -323,21 +348,52 @@ export const PAGE_ENRICHMENTS: Record<string, PageEnrichment> = {
     sections: [
       {
         heading: "Which seating for which group",
-        body: "9–12 seater for one extended family. 15–17 for two families or a small tour batch. 20–26 for larger yatra groups. Urbania when you want coach-style seats without hiring a bus. All Tempo Travellers go with a driver.",
+        body: "9–12 seater for one extended family. 15–17 for two families or a small tour batch. 20–26 for larger yatra groups. Urbania when you want coach-style seats without hiring a bus. Live cards: <a href=\"/rent/tempo-traveller-9-seater-dehradun\">9 seater</a>, <a href=\"/rent/tempo-traveller-12-seater-dehradun\">12 seater</a>, <a href=\"/rent/tempo-traveller-17-seater-dehradun\">17 seater</a>, <a href=\"/rent/tempo-traveller-20-seater-dehradun\">20 seater</a>, <a href=\"/rent/tempo-traveller-26-seater-dehradun\">26 seater</a>, plus <a href=\"/rent/tempo-traveller-ac-12-dehradun\">AC 12</a> / <a href=\"/rent/tempo-traveller-ac-17-dehradun\">AC 17</a>. All go with a driver.",
       },
       {
         heading: "Char Dham and hill groups",
-        body: "A 12-seater is the most booked yatra van from Dehradun. We plan luggage so elderly passengers are not climbing over bags at every halt. AC helps on lower stretches; it matters less at altitude.",
+        body: "A 12-seater is the most booked yatra van from Dehradun. We plan luggage so elderly passengers are not climbing over bags at every halt. AC helps on lower stretches; it matters less at altitude. Dedicated planning page: <a href=\"/tempo-traveller-char-dham-yatra\">Tempo Traveller for Char Dham</a>. Same corridor as a car or taxi quote? Compare <a href=\"/car-rental-char-dham-yatra\">Char Dham car</a> and <a href=\"/char-dham-taxi-service-from-dehradun\">Char Dham taxi</a>.",
       },
       {
         heading: "Traveller van, not a full-size bus",
         body: "Tempo Traveller and Force Urbania are the group vehicles we actually run — 9 to 26 seats with a driver. We do not list a full-size bus. If the group is larger than one Tempo, book two vehicles and tell us the movement plan.",
       },
+      {
+        heading: "Tempo vs Innova taxi vs self-drive car",
+        body: "One family of 4–6 with light bags often fits an <a href=\"/suv-rental-dehradun\">Innova / SUV</a> or <a href=\"/taxi\">taxi quote</a>. Choose Tempo when the group, luggage, or yatra schedule needs one van and one driver. Self-drive cars are a different product on the car rental hub — Tempos here are chauffeur-only.",
+      },
+      {
+        heading: "Where we operate from",
+        body: "Tempo Travellers listed on this page are booked from the Dehradun desk. Drops into Rishikesh, Haridwar, Mussoorie, Nainital corridors and Char Dham approaches are by itinerary — we do not invent a Tempo garage in every Uttarakhand town.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Do you send a driver?",
+        a: "All Tempo Travellers are chauffeur-driven. Hill-experienced drivers for Char Dham when the itinerary needs it.",
+      },
+      {
+        q: "AC available?",
+        a: "Yes on labelled 12 and 17 seater AC variants. AC helps on lower stretches; it matters less at high altitude.",
+      },
+      {
+        q: "9, 12, 17, 20 or 26 seater — which should I book?",
+        a: "Count passengers plus soft bags. One extended family usually fits 9–12. Two families or a small batch: 15–17. Larger yatra groups: 20–26 or two vans.",
+      },
+      {
+        q: "How do I book a Tempo Traveller?",
+        a: `Call or WhatsApp ${P} with dates, passenger count, luggage and the route. Or open a seating vehicle card and send the form.`,
+      },
     ],
     relatedSlugs: [
       "tempo-traveller-char-dham-yatra",
       "car-rental-char-dham-yatra",
+      "char-dham-taxi-service-from-dehradun",
+      "suv-rental-dehradun",
+      "taxi",
+      "taxi-service-in-dehradun",
       "wedding-car-rental-dehradun",
+      "car-rental-dehradun",
       "how-to-book",
     ],
   },
@@ -370,7 +426,7 @@ export const PAGE_ENRICHMENTS: Record<string, PageEnrichment> = {
     sections: [
       {
         heading: "Route at a glance",
-        body: "Dehradun to Mussoorie is roughly 34 km and often about 1 hour 15 minutes in clear traffic. The climb steepens after Rajpur Road. Sunday evenings and holiday descents crawl. Approximate distance and time — always check live traffic before you leave.",
+        body: "Dehradun to Mussoorie is roughly 34 km and often about 1 hour 15 minutes in clear traffic. The climb steepens after Rajpur Road. Sunday evenings and holiday descents crawl. Approximate distance and time — always check live traffic before you leave. Prefer a chauffeur-only quote without a daily rental package? See <a href=\"/dehradun-to-mussoorie-taxi\">Dehradun to Mussoorie taxi</a>.",
       },
       {
         heading: "Self drive or chauffeur",
@@ -412,6 +468,7 @@ export const PAGE_ENRICHMENTS: Record<string, PageEnrichment> = {
       },
     ],
     relatedSlugs: [
+      "dehradun-to-mussoorie-taxi",
       "suv-rental-dehradun-to-mussoorie",
       "bike-rental-dehradun-to-mussoorie",
       "self-drive-car-rental-mussoorie",
@@ -1389,8 +1446,8 @@ export const PAGE_ENRICHMENTS: Record<string, PageEnrichment> = {
         body: "Local hours inside a city, one-way and round-trip outstation runs, Jolly Grant airport transfers, railway pickups, sightseeing days in Mussoorie / Rishikesh / Nainital, and Char Dham road packages that stop at motorable points — not invented temple-door drops.",
       },
       {
-        heading: "Taxi vs car rental",
-        body: "<strong>Taxi</strong> on these pages means a chauffeur transfer with a clear pickup and drop. <strong>Car rental</strong> means hiring a vehicle for hours or days (self drive or with driver) from the Dehradun desk — start at <a href=\"/car-rental-dehradun\">car rental in Dehradun</a>. Tell us the trip; we will point you to the right page.",
+        heading: "Taxi vs car rental vs Tempo",
+        body: "<strong>Taxi</strong> means a chauffeur transfer with a clear pickup and drop. <strong>Car rental</strong> means hiring a vehicle for hours or days (self drive or with driver) — start at <a href=\"/car-rental-dehradun\">car rental in Dehradun</a>. Groups needing one van: <a href=\"/tempo-traveller-rental-dehradun\">Tempo Traveller rental</a>. Two-wheelers: <a href=\"/bike-rental-dehradun\">bike</a> / <a href=\"/scooty-on-rent-dehradun\">scooty</a>.",
       },
       {
         heading: "City taxi services",
@@ -1398,11 +1455,11 @@ export const PAGE_ENRICHMENTS: Record<string, PageEnrichment> = {
       },
       {
         heading: "Popular routes",
-        body: "High-intent corridors: <a href=\"/dehradun-to-mussoorie-taxi\">Dehradun to Mussoorie taxi</a>, <a href=\"/dehradun-to-rishikesh-taxi\">Dehradun to Rishikesh</a>, <a href=\"/dehradun-to-haridwar-taxi\">Dehradun to Haridwar</a>, plus Delhi, Nainital and Haldwani links from the city pages.",
+        body: "High-intent corridors: <a href=\"/dehradun-to-mussoorie-taxi\">Dehradun to Mussoorie taxi</a>, <a href=\"/dehradun-to-rishikesh-taxi\">Dehradun to Rishikesh</a>, <a href=\"/dehradun-to-haridwar-taxi\">Dehradun to Haridwar</a>, plus Delhi, Nainital and Haldwani links from the city pages. Self-drive alternative for the same climb: <a href=\"/car-rental-dehradun-to-mussoorie\">car rental Dehradun–Mussoorie</a>.",
       },
       {
         heading: "Airport, station & pilgrimage",
-        body: "<a href=\"/dehradun-airport-taxi\">Dehradun airport taxi (Jolly Grant)</a>, <a href=\"/dehradun-railway-station-taxi\">railway station taxi</a>, and pilgrimage: <a href=\"/char-dham-taxi-service-from-dehradun\">Char Dham from Dehradun</a> with honest road limits.",
+        body: "<a href=\"/dehradun-airport-taxi\">Dehradun airport taxi (Jolly Grant)</a>, <a href=\"/dehradun-railway-station-taxi\">railway station taxi</a>, and pilgrimage: <a href=\"/char-dham-taxi-service-from-dehradun\">Char Dham from Dehradun</a> with honest road limits. Group yatra vans: <a href=\"/tempo-traveller-char-dham-yatra\">Tempo Char Dham</a>.",
       },
       {
         heading: "How a taxi quote works",
@@ -1430,6 +1487,10 @@ export const PAGE_ENRICHMENTS: Record<string, PageEnrichment> = {
         q: "Is this self-drive?",
         a: "No. Taxi pages are car-with-driver transfers. For keys-only hire see self-drive car rental in Dehradun.",
       },
+      {
+        q: "When should I book a Tempo Traveller instead?",
+        a: "When the group and luggage need one van (typically 9+ seats). Use the Tempo Traveller rental Dehradun page — still chauffeur, different vehicle class.",
+      },
     ],
     relatedSlugs: [
       "taxi-service-in-dehradun",
@@ -1443,6 +1504,9 @@ export const PAGE_ENRICHMENTS: Record<string, PageEnrichment> = {
       "dehradun-to-haridwar-taxi",
       "dehradun-airport-taxi",
       "char-dham-taxi-service-from-dehradun",
+      "car-rental-dehradun-to-mussoorie",
+      "tempo-traveller-rental-dehradun",
+      "bike-rental-dehradun",
       "car-rental-dehradun",
       "chauffeur-driven-car-rental-dehradun",
       "contact-book-now",
