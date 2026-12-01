@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { phoneHref } from "@/lib/constants";
 import { isWave1PartnerPath } from "@/data/wave1-pages";
@@ -59,7 +59,8 @@ function IconCar({ size = 16 }: { size?: number }) {
 
 export default function Header({ phone }: { phone: string }) {
   const [open, setOpen] = useState(false);
-  const partnerHub = isWave1PartnerPath(usePathname() || "");
+  const pathname = usePathname() || "";
+  const partnerHub = isWave1PartnerPath(pathname);
   const links = partnerHub
     ? [
         { href: "/how-to-book", label: "How a quote works" },
@@ -69,8 +70,23 @@ export default function Header({ phone }: { phone: string }) {
     : LINKS;
   const display = `+91-${phone.replace(/\D/g, "").slice(-10)}`;
 
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!open) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.documentElement.classList.add("ac-menu-open");
+    return () => {
+      document.body.style.overflow = prev;
+      document.documentElement.classList.remove("ac-menu-open");
+    };
+  }, [open]);
+
   return (
-    <header className="ac-header">
+    <header className={`ac-header${open ? " ac-header-open" : ""}`}>
       <nav className="ac-nav" aria-label="Primary">
         <Link href="/" className="ac-logo" onClick={() => setOpen(false)}>
           ARORA<span>CARS</span>
@@ -107,21 +123,23 @@ export default function Header({ phone }: { phone: string }) {
           {open ? <IconClose /> : <IconMenu />}
         </button>
       </nav>
-      <div className={`ac-mobile ${open ? "open" : ""}`}>
-        {links.map((l) => (
-          <Link key={l.href} href={l.href} onClick={() => setOpen(false)}>
-            {l.label}
-          </Link>
-        ))}
-        {!partnerHub && (
-          <Link href="/attach-your-car" className="ac-mobile-partner" onClick={() => setOpen(false)}>
-            <IconCar size={18} />
-            <span>Give your car on rent</span>
-          </Link>
-        )}
-        <a href={phoneHref(phone)} onClick={() => setOpen(false)}>
-          Call {display}
-        </a>
+      <div className={`ac-mobile ${open ? "open" : ""}`} role="dialog" aria-modal={open} aria-label="Menu">
+        <div className="ac-mobile-scroll">
+          {links.map((l) => (
+            <Link key={l.href} href={l.href} onClick={() => setOpen(false)}>
+              {l.label}
+            </Link>
+          ))}
+          {!partnerHub && (
+            <Link href="/attach-your-car" className="ac-mobile-partner" onClick={() => setOpen(false)}>
+              <IconCar size={18} />
+              <span>Give your car on rent</span>
+            </Link>
+          )}
+          <a href={phoneHref(phone)} onClick={() => setOpen(false)}>
+            Call {display}
+          </a>
+        </div>
       </div>
     </header>
   );

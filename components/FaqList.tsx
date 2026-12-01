@@ -1,4 +1,5 @@
 import type { Faq } from "@/data/pages";
+import RichText from "@/components/RichText";
 
 export default function FaqList({ faqs }: { faqs: Faq[] }) {
   if (!faqs.length) return null;
@@ -7,7 +8,7 @@ export default function FaqList({ faqs }: { faqs: Faq[] }) {
       {faqs.map((f) => (
         <details key={f.q} className="ac-faq-item">
           <summary>{f.q}</summary>
-          <p>{f.a}</p>
+          <RichText text={f.a} as="p" />
         </details>
       ))}
     </div>

@@ -593,8 +593,8 @@ export const PAGE_ENRICHMENTS: Record<string, PageEnrichment> = {
  body: "Self drive: daylight Mussoorie, city sightseeing, travellers who already drive Indian hills. Chauffeur: Jolly Grant, Haridwar aarti, Char Dham, fog and night hairpins. Open the <a href=\"/self-drive-car-rental-dehradun\">self-drive</a> or <a href=\"/chauffeur-driven-car-rental-dehradun\">with-driver</a> hub for process details; use this page to choose the category and see live cars.",
  },
  {
- heading: "Car rental vs taxi vs monthly hire",
- body: "<strong>Car rental</strong> on this hub means hiring a vehicle (self drive or with driver) for hours or days from our Dehradun desk. <strong>Taxi / trip quote</strong> is a chauffeur transfer with a clear pickup and drop — start at <a href=\"/taxi-service-in-dehradun\">taxi service in Dehradun</a> or <a href=\"/taxi\">Uttarakhand taxi</a>. <strong>Monthly hire</strong> is a 30-day self-drive package for long stays — see <a href=\"/monthly-car-rental-dehradun\">monthly car rental</a>. Tell us the trip; we will point you to the right page.",
+ heading: "Not sure what to book?",
+ body: "Need a car for a few hours or days (you drive, or we send a driver)? Browse the cars on this page. Need a one-way drop or airport pickup with a driver? Use <a href=\"/taxi-service-in-dehradun\">Dehradun taxi</a> or <a href=\"/taxi\">Uttarakhand taxi</a>. Staying about a month? See <a href=\"/monthly-car-rental-dehradun\">monthly car rental</a>. WhatsApp us the trip — we will confirm the right option before you pay.",
  },
  {
  heading: "Outstation and local",
