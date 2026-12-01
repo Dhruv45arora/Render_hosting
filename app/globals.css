@@ -183,7 +183,8 @@ main {
   min-height: min(92vh, 820px);
   display: flex; flex-direction: column; justify-content: flex-end;
   margin-top: -72px;
-  padding: 148px 0 56px; overflow: hidden;
+  /* visible so the vehicle search dropdown can extend past the hero and scroll */
+  padding: 148px 0 56px; overflow: visible;
   background: var(--pine-deep) center/cover no-repeat;
   color: #fff;
 }
@@ -470,7 +471,7 @@ main {
 }
 
 /* Vehicle search */
-.vs { position: relative; width: 100%; max-width: 520px; margin-bottom: 18px; z-index: 5; }
+.vs { position: relative; width: 100%; max-width: 520px; margin-bottom: 18px; z-index: 40; }
 .vs-page { max-width: 640px; margin: 0 auto 8px; }
 .vs-form { display: flex; gap: 8px; }
 .vs-input {
@@ -486,7 +487,12 @@ main {
 .vs-dropdown {
   position: absolute; left: 0; right: 0; top: calc(100% + 6px); margin: 0; padding: 6px 0;
   list-style: none; background: #fff; border-radius: 16px;
-  box-shadow: var(--shadow-lg); max-height: 360px; overflow: auto;
+  box-shadow: var(--shadow-lg);
+  max-height: min(360px, 50vh);
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
 }
 .vs-hit {
   display: flex; gap: 12px; align-items: center; padding: 10px 14px;
